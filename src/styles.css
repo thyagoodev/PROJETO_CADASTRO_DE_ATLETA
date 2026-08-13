@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: Roboto;
+}
+
+:root {
+    --cor-primaria: #14532D;
+    --cor-secundaria: #22C55E;
+    --cor01: #647B67;
+    --cor02: #F5F3E8;
+    --botao1: #0EA5E9;
+    --botao2: #F97316;
+    --branca: #FFFFFF;
+}
