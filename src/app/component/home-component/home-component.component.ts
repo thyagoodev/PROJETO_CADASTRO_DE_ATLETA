@@ -7,6 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './home-component.component.html',
   styleUrl: './home-component.component.css'
 })
-export class HomeComponentComponent {
+export class HomeComponent {
 
 }
