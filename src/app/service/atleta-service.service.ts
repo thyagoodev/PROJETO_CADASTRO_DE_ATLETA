@@ -2,42 +2,52 @@ import { Injectable } from '@angular/core';
 import { Atleta } from '../models/Atleta';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AtletaService {
-  //DECLARANDO ARRAY ATLETAS
-  private atletas: AtletaService[] =[]
 
-}
+  private atletas: Atleta[] = [];
 
-//DECLARAÇÃO DAS FUNÇÕES DE MANIPULAÇÃO DO ARRAY
-//ADICIONANDO ELEMNTO
-adicionarAtleta(atleta: Atleta){
-  //ARRAYYYYYYYYY PARA GERAR ID
-  Atleta.id = this.atletas.length + 1
-  this.atletas.push(atleta)
-}
+  adicionarAtleta(atleta: Atleta) {
 
-//LISTAR ELEMENTOS
-listarAtletas(){
-  console.table(this.atletas)
+    atleta.id = this.atletas.length + 1;
 
-  return this.atletas
-}
+    this.atletas.push(atleta);
+  }
 
-//REMOVER ELEMENTO
-removerElemento(idAtleta: number){
-  this.atletas = this.atletas.filter(elem=>elem.id !== idAtleta)
-}
+  listarAtletas() {
 
-//REMOVER ELEMENTO2
-removerElemento2(atleta: Atleta){
-  let posArray = this.atletas.findIndex(elem=>elem.id !== atleta.id)
-  this.atletas.splice(1,posArray)
-}
+    console.table(this.atletas);
 
-//ALTERANDO ELEMENTO DO ARRAY
-alterarElemento(atleta: Atleta){
-  let posArray = this.atletas.findIndex(elem=>elem.id !== atleta.id)
-  this.atletas[posArray] = atleta
+    return this.atletas;
+  }
+
+  removerElemento(idAtleta: number) {
+
+    this.atletas = this.atletas.filter(
+      elem => elem.id !== idAtleta
+    );
+  }
+
+  removerElemento2(atleta: Atleta) {
+
+    const posArray = this.atletas.findIndex(
+      elem => elem.id === atleta.id
+    );
+
+    if (posArray !== -1) {
+      this.atletas.splice(posArray, 1);
+    }
+  }
+
+  alterarElemento(atleta: Atleta) {
+
+    const posArray = this.atletas.findIndex(
+      elem => elem.id === atleta.id
+    );
+
+    if (posArray !== -1) {
+      this.atletas[posArray] = atleta;
+    }
+  }
 }

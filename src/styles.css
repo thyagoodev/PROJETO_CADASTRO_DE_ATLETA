@@ -16,3 +16,17 @@
     --botao2: #F97316;
     --branca: #FFFFFF;
 }
+
+* {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  
+    background-color: #f4f5fa;
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }

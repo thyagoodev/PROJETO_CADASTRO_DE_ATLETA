@@ -1,65 +1,67 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtletaService } from '../../service/atleta-service.service';
+import { Atleta } from '../../models/Atleta';
 
 @Component({
   selector: 'app-atleta-component',
+  standalone: true,
   imports: [FormsModule],
-  templateUrl: './atleta-component.html',
-  styleUrl: './atleta-component.css'
+  templateUrl: './atleta.component.html',
+  styleUrl: './atleta.component.css'
 })
 export class AtletaComponent {
-  //DECLARANDO ATRINUTOS
-  nome = ''
-  cpf: = 0
-  sexo = ''
-  cep = 0
-  ruaLogradouro = ''
-  bairro = ''
-  cidade = ''
-}
 
-//DECLARAÇÃO  DO CONSTRUTOR
-constructor(private AtletaService: AtletaService)
+  nome = '';
+  cpf = 0;
+  sexo = '';
+  cep = 0;
+  ruaLogradouro = '';
+  bairro = '';
+  cidade = '';
+  uf = '';
 
-//DECLARAÇÃO DE FUNÇÕES
-exibirDados() {
-    console.log(this.nome, this.cep,
-    this.sexo, this.cidade,
-    this.bairro, this.cidade, this.uf)
+  constructor(private atletaService: AtletaService) {}
+
+  exibirDados() {
+    console.log(
+      this.nome,
+      this.cep,
+      this.sexo,
+      this.cidade,
+      this.bairro,
+      this.uf
+    );
   }
 
-  this.limparDados() 
-{
+  limparDados() {
+    this.nome = '';
+    this.cpf = 0;
+    this.sexo = '';
+    this.cep = 0;
+    this.ruaLogradouro = '';
+    this.bairro = '';
+    this.cidade = '';
+    this.uf = '';
+  }
 
-limparDados() {
-  this.nome = ''
-  this.nome = ''
-  this.cpf = 0
-  this.sexo = ''
-  this.cep = 0
-  this.rualogradouro = ''
-  this.bairro = ''
-  this.cidade = ''
-  this.uf = ''
- }
+  salvar() {
 
- salvar(){
-  const atleta = new Atleta()
-  atleta.nome = this.nome
-  atleta.cpf = this.cpf
-  atleta.sexo = this.sexo
-  atleta.cep = this.cep
-  atleta.rualogradouro = this.rualogradouro
-  atleta.bairro = this.bairro
-  atleta.cidade = this.cidade
-  atleta.uf = this.uf
+    const atleta = new Atleta();
 
-  this.atletaService.adicionarAtleta(atleta)
+    atleta.nome = this.nome;
+    atleta.cpf = this.cpf;
+    atleta.sexo = this.sexo;
+    atleta.cep = this.cep;
+    atleta.ruaLogradouro = this.ruaLogradouro;
+    atleta.bairro = this.bairro;
+    atleta.cidade = this.cidade;
+    atleta.uf = this.uf;
 
-  this.limparDados()
+    this.atletaService.adicionarAtleta(atleta);
 
-  this.atletaService.listarAtletas()
- }
+    this.limparDados();
 
+    this.atletaService.listarAtletas();
+  }
 }

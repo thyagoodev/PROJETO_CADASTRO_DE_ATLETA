@@ -1,0 +1,51 @@
+<section id="lista">
+
+    <h2>Listar Corridas</h2>
+  
+    <div class="tabela">
+  
+      <div class="cabecalho-tabela">
+        <span>Nome da Corrida</span>
+        <span>Data</span>
+        <span>Horário</span>
+        <span>Local</span>
+        <span>Distância</span>
+      </div>
+  
+      <div
+        class="linha-corrida"
+        *ngFor="let corrida of corridas"
+      >
+  
+        <span>
+          {{ corrida.nome }}
+        </span>
+  
+        <span>
+          {{ corrida.data }}
+        </span>
+  
+        <span>
+          {{ corrida.hora }}
+        </span>
+  
+        <span>
+          {{ corrida.local }} - {{ corrida.cidade }}/{{ corrida.uf }}
+        </span>
+  
+        <span>
+          {{ corrida.distancia }}
+        </span>
+  
+      </div>
+  
+    </div>
+  
+    <p
+      class="sem-corridas"
+      *ngIf="corridas.length === 0"
+    >
+      Nenhuma corrida cadastrada.
+    </p>
+  
+  </section>
