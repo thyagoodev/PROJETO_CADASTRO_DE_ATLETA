@@ -15,5 +15,5 @@ import { AtletaComponent } from './component/atleta/atleta.component';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'ESPORTE_ARLIVRE';
+  title = 'ESPORTE_ThyGueto';
 }
