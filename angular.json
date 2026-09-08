@@ -57,10 +57,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ESPORTE_ThyGueto:build:production"
+              "buildTarget": "ESPORTE_ARLIVRE:build:production"
             },
             "development": {
-              "buildTarget": "ESPORTE_ThyGueto:build:development"
+              "buildTarget": "ESPORTE_ARLIVRE:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -68,7 +68,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "ESPORTE_ThyGuetobuild"
+            "buildTarget": "ESPORTE_ARLIVRE:build"
           }
         },
         "test": {

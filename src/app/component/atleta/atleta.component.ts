@@ -15,6 +15,8 @@ export class AtletaComponent {
   nome = '';
   cpf = 0;
   sexo = '';
+  peso = 0;
+  altura = 0;
   cep = 0;
   ruaLogradouro = '';
   bairro = '';
@@ -26,8 +28,12 @@ export class AtletaComponent {
   exibirDados() {
     console.log(
       this.nome,
-      this.cep,
+      this.cpf,
       this.sexo,
+      this.peso,
+      this.altura,
+      this.cep,
+      this.ruaLogradouro,
       this.cidade,
       this.bairro,
       this.uf
@@ -38,6 +44,8 @@ export class AtletaComponent {
     this.nome = '';
     this.cpf = 0;
     this.sexo = '';
+    this.peso = 0;
+    this.altura = 0;
     this.cep = 0;
     this.ruaLogradouro = '';
     this.bairro = '';
@@ -52,16 +60,28 @@ export class AtletaComponent {
     atleta.nome = this.nome;
     atleta.cpf = this.cpf;
     atleta.sexo = this.sexo;
+    atleta.peso = this.peso;
+    atleta.altura = this.altura;
     atleta.cep = this.cep;
     atleta.ruaLogradouro = this.ruaLogradouro;
     atleta.bairro = this.bairro;
     atleta.cidade = this.cidade;
     atleta.uf = this.uf;
 
-    this.atletaService.adicionarAtleta(atleta);
+    this.atletaService.salvarAtleta(atleta).subscribe({
+      next: (resposta) => {
+        console.log('Atleta cadastrado:', resposta);
 
-    this.limparDados();
+        alert('Atleta cadastrado com sucesso!');
 
-    this.atletaService.listarAtletas();
+        this.limparDados();
+      },
+
+      error: (erro) => {
+        console.error('Erro ao cadastrar atleta:', erro);
+
+        alert('Erro ao cadastrar atleta.');
+      }
+    });
   }
 }

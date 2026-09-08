@@ -1,66 +1,87 @@
 <section id="form">
 
-    <h2>Inscrição em Corrida</h2>
-  
-    <form id="form-inscricao">
-  
-      <label for="atleta">
-        Atleta
-      </label>
-  
-      <select
-        id="atleta"
-        name="atleta"
-        [(ngModel)]="atletaSelecionado"
+  <h2>Inscrição em Corrida</h2>
+
+  <form id="form-inscricao">
+
+    <label for="atleta">
+      Atleta
+    </label>
+
+    <select
+      id="atleta"
+      name="atleta"
+      [(ngModel)]="atletaSelecionado"
+      (change)="selecionarAtleta()"
+    >
+
+      <option value="">
+        Selecione o atleta
+      </option>
+
+      <option
+        *ngFor="let atleta of atletas"
+        [value]="atleta.nome"
       >
-  
-        <option value="">
-          Selecione o atleta
-        </option>
-  
-        <option
-          *ngFor="let atleta of atletas"
-          [value]="atleta.nome"
-        >
-          {{ atleta.nome }}
-        </option>
-  
-      </select>
-  
-  
-      <label for="corrida">
-        Corrida
-      </label>
-  
-      <select
-        id="corrida"
-        name="corrida"
-        [(ngModel)]="corridaSelecionada"
+        {{ atleta.nome }}
+      </option>
+
+    </select>
+
+
+    <!-- INFORMAÇÕES DO ATLETA -->
+
+    <div
+      class="dados-atleta"
+      *ngIf="atletaAtual"
+    >
+
+      <p>
+        <strong>Peso:</strong>
+        {{ atletaAtual.peso }} kg
+      </p>
+
+      <p>
+        <strong>Altura:</strong>
+        {{ atletaAtual.altura }} m
+      </p>
+
+    </div>
+
+
+    <label for="corrida">
+      Corrida
+    </label>
+
+    <select
+      id="corrida"
+      name="corrida"
+      [(ngModel)]="corridaSelecionada"
+    >
+
+      <option value="">
+        Selecione a corrida
+      </option>
+
+      <option
+        *ngFor="let corrida of corridas"
+        [value]="corrida.nome"
       >
-  
-        <option value="">
-          Selecione a corrida
-        </option>
-  
-        <option
-          *ngFor="let corrida of corridas"
-          [value]="corrida.nome"
-        >
-          {{ corrida.nome }}
-          - {{ corrida.data }}
-          - {{ corrida.distancia }}
-        </option>
-  
-      </select>
-  
-  
-      <button
-        type="button"
-        (click)="inscrever()"
-      >
-        Realizar Inscrição
-      </button>
-  
-    </form>
-  
-  </section>
+        {{ corrida.nome }}
+        - {{ corrida.data }}
+        - {{ corrida.distancia }}
+      </option>
+
+    </select>
+
+
+    <button
+      type="button"
+      (click)="inscrever()"
+    >
+      Realizar Inscrição
+    </button>
+
+  </form>
+
+</section>
